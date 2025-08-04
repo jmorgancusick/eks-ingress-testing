@@ -12,6 +12,7 @@ resource "kubernetes_namespace" "app" {
 }
 
 resource "kubernetes_deployment" "nginx_deployment" {
+  depends_on = [helm_release.aws_lbc]
   metadata {
     name      = "nginx-deployment"
     namespace = kubernetes_namespace.app.metadata[0].name
@@ -54,6 +55,11 @@ resource "kubernetes_deployment" "nginx_deployment" {
 # Service Examples
 
 resource "kubernetes_service" "nginx_service_instance" {
+  depends_on = [
+    helm_release.aws_lbc,  
+    aws_iam_role_policy_attachment.aws_lbc,
+    aws_eks_pod_identity_association.aws_lbc,
+  ]
   metadata {
     name      = "nginx-lb-svc-instance-public"
     namespace = kubernetes_namespace.app.metadata[0].name
@@ -81,6 +87,11 @@ resource "kubernetes_service" "nginx_service_instance" {
 }
 
 resource "kubernetes_service" "nginx_service_ip" {
+  depends_on = [
+    helm_release.aws_lbc,  
+    aws_iam_role_policy_attachment.aws_lbc,
+    aws_eks_pod_identity_association.aws_lbc,
+  ]
   metadata {
     name      = "nginx-lb-svc-ip-private"
     namespace = kubernetes_namespace.app.metadata[0].name
@@ -110,6 +121,11 @@ resource "kubernetes_service" "nginx_service_ip" {
 
 # We start with Service Cluster IPs, and use AWS LBC Ingress to expose & route
 resource "kubernetes_service" "nginx_cip_svc_first" {
+  depends_on = [
+    helm_release.aws_lbc,  
+    aws_iam_role_policy_attachment.aws_lbc,
+    aws_eks_pod_identity_association.aws_lbc,
+  ]
   metadata {
     name      = "nginx-cip-svc-first"
     namespace = kubernetes_namespace.app.metadata[0].name
@@ -131,6 +147,11 @@ resource "kubernetes_service" "nginx_cip_svc_first" {
 }
 
 resource "kubernetes_service" "nginx_cip_svc_second" {
+  depends_on = [
+    helm_release.aws_lbc,  
+    aws_iam_role_policy_attachment.aws_lbc,
+    aws_eks_pod_identity_association.aws_lbc,
+  ]
   metadata {
     name      = "nginx-cip-svc-second"
     namespace = kubernetes_namespace.app.metadata[0].name
@@ -152,6 +173,11 @@ resource "kubernetes_service" "nginx_cip_svc_second" {
 }
 
 resource "kubernetes_ingress_v1" "aws_lbc_ingress" {
+  depends_on = [
+    helm_release.aws_lbc,  
+    aws_iam_role_policy_attachment.aws_lbc,
+    aws_eks_pod_identity_association.aws_lbc,
+  ]
   metadata {
     name      = "aws-lbc-ingress"
     namespace = kubernetes_namespace.app.metadata[0].name

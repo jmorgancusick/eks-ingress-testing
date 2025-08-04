@@ -1,4 +1,6 @@
 module "eks_al2023" {
+  depends_on = [module.vpc]
+
   source  = "terraform-aws-modules/eks/aws"
   version = "~> 20.0"
 
